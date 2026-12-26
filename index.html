@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Debugger — v0.1</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">
+      <span class="badge">v0.1</span>
+      <h1>AI Debugger</h1>
+    </div>
+    <div class="api-key-container">
+      <input 
+        type="password" 
+        id="api-key" 
+        placeholder="Enter OpenAI / Groq API Key" 
+        autocomplete="off"
+      />
+      <button id="save-key-btn" class="btn secondary">Save Key</button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- Input Column -->
+    <section class="panel input-panel">
+      <h2>Input Context</h2>
+
+      <div class="field-group">
+        <label for="error-input">Error Message / Stack Trace</label>
+        <textarea 
+          id="error-input" 
+          placeholder="Paste your console error, stack trace, or compiler bug here..."
+          rows="6"
+        ></textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="code-input">Buggy Code Snippet</label>
+        <textarea 
+          id="code-input" 
+          placeholder="Paste the function, file, or block of code related to the error..."
+          rows="14"
+        ></textarea>
+      </div>
+
+      <button id="debug-btn" class="btn primary">
+        <span class="btn-text">Investigate & Fix</span>
+        <span class="spinner hidden" id="spinner"></span>
+      </button>
+    </section>
+
+    <!-- Output Column -->
+    <section class="panel output-panel">
+      <div class="output-header">
+        <h2>Diagnosis & Solution</h2>
+        <button id="copy-solution-btn" class="btn text-btn hidden">Copy Fix</button>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <p>Paste your error and code on the left and click <strong>Investigate & Fix</strong>.</p>
+      </div>
+
+      <div id="results-container" class="results-container hidden">
+        <div class="result-block">
+          <h3>Root Cause</h3>
+          <p id="root-cause-text"></p>
+        </div>
+
+        <div class="result-block">
+          <h3>Corrected Code</h3>
+          <pre><code id="fixed-code-text"></code></pre>
+        </div>
+
+        <div class="result-block">
+          <h3>Key Lesson & Prevention</h3>
+          <p id="explanation-text"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
